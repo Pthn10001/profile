@@ -1,0 +1,16 @@
+# Antigravity / Agent local rules & skills (không đẩy lên Git)
+.agents/
+
+# Dependencies
+node_modules/
+
+# Next.js build & static export
+.next/
+out/
+
+# Environment & logs
+.env
+.env*.local
+npm-debug.log*
+*.tsbuildinfo
+next-env.d.ts

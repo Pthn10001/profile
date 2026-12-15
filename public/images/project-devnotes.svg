@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
+  <rect width="640" height="360" fill="#0F172A"/>
+  <circle cx="520" cy="290" r="140" fill="#0EA5E9" fill-opacity="0.14"/>
+  <rect x="36" y="32" width="568" height="296" rx="16" fill="#111827" stroke="#1E293B" stroke-width="2"/>
+  <rect x="56" y="56" width="144" height="248" rx="10" fill="#0B1120" stroke="#1E293B"/>
+  <rect x="74" y="78" width="96" height="10" rx="5" fill="#38BDF8"/>
+  <rect x="74" y="104" width="108" height="8" rx="4" fill="#475569"/>
+  <rect x="74" y="124" width="88" height="8" rx="4" fill="#475569"/>
+  <rect x="74" y="144" width="100" height="8" rx="4" fill="#475569"/>
+  <rect x="220" y="56" width="364" height="248" rx="10" fill="#0B1120" stroke="#1E293B"/>
+  <rect x="244" y="80" width="210" height="16" rx="6" fill="#E2E8F0"/>
+  <rect x="244" y="112" width="310" height="10" rx="5" fill="#64748B"/>
+  <rect x="244" y="132" width="276" height="10" rx="5" fill="#64748B"/>
+  <rect x="244" y="164" width="316" height="114" rx="10" fill="#111827" stroke="#38BDF8" stroke-opacity="0.35"/>
+  <text x="268" y="210" fill="#38BDF8" font-family="monospace" font-size="16">export const searchIndex = () =&gt; {</text>
+  <text x="284" y="238" fill="#94A3B8" font-family="monospace" font-size="15">return &quot;Instant SSG Search&quot;;</text>
+  <text x="268" y="264" fill="#38BDF8" font-family="monospace" font-size="16">}</text>
+</svg>
