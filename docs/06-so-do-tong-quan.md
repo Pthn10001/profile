@@ -109,3 +109,44 @@ sequenceDiagram
         SafeLink-->>User: Kích hoạt ứng dụng gọi điện / email
     end
 ```
+
+
+---
+
+## 4. Bổ sung Sơ Đồ Kiến Trúc & Luồng Xử Lý 3D (v2.1 — `HeroSection`)
+
+### 4.1. Sơ đồ kiến trúc tích hợp WebGL 3D (Code-splitting & Fallback)
+
+```mermaid
+flowchart TD
+    HomePage["src/app/page.tsx (Server Component)"] --> Hero["HeroSection.tsx"]
+    Hero --> Wrapper["Hero3DWrapper.tsx ('use client')"]
+    Wrapper --> Check["src/extensions/three-scene (Kiểm tra WebGL, Mobile, Reduced Motion)"]
+    Check -->|"Không hỗ trợ WebGL / Reduced Motion"| Fallback["Hero3DFallback (Nền tĩnh an toàn)"]
+    Check -->|"Đạt điều kiện"| Dynamic["next/dynamic (ssr: false)"]
+    Dynamic -->|"Đang tải chunk"| Fallback
+    Dynamic -->|"Tải xong"| EB["Hero3DErrorBoundary"]
+    EB -->|"Lỗi Runtime / Context Lost"| Fallback
+    EB -->|"Ổn định"| Canvas["Hero3DCanvas (<Canvas dpr=[1,2]>)"]
+    Canvas --> Scene["HeroSceneContent (Mesh / Particles + useFrame Damping)"]
+```
+
+### 4.2. Sơ đồ tuần tự Tương tác Chuột & Vòng lặp Render 3D
+
+```mermaid
+sequenceDiagram
+    actor User as Người dùng
+    participant Window as Browser Window
+    participant Scene as HeroSceneContent (useFrame)
+    participant Ext as three-scene (dampValue)
+    participant GPU as WebGL Renderer
+
+    User->>Window: Di chuyển chuột trên khu vực Hero
+    Window->>Scene: Cập nhật tọa độ chuẩn hóa pointer (x, y ∈ [-1, 1])
+    loop Mỗi khung hình (requestAnimationFrame)
+        Scene->>Ext: dampValue(currentRot, targetRot, lambda, delta)
+        Ext-->>Scene: Góc xoay mượt (độc lập tần số quét)
+        Scene->>GPU: Cập nhật rotation / position cho Group 3D
+        GPU-->>User: Hiển thị khung hình 3D mượt mà (DPR ≤ 2)
+    end
+```

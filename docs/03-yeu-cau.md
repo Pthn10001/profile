@@ -26,3 +26,24 @@
 | **NFR-04** | SEO Đa trang | Mỗi route (`/`, `/dich-vu`, `/cong-cu`, `/du-an`, `/lien-he`) có `title` và `description` riêng biệt tối ưu cho tìm kiếm Tiếng Việt. |
 | **NFR-05** | Bảo mật (Security) | Chống XSS qua React JSX; xác thực protocol URL (`http/https/mailto/tel`) qua module `safe-link`; không lộ thông tin nhạy cảm hay khóa bí mật. |
 | **NFR-06** | Khả năng bảo trì (Maintainability) | Tuân thủ Clean Code, tách riêng phần dùng chung (`ContactChannels`, `QuoteContactModal`, `tag-filter`, `safe-link`); `tsc --noEmit`, `npm run lint` và `npm run build` đạt 0 lỗi. |
+
+
+---
+
+## 3. Bổ sung Yêu Cầu Phiên bản v2.1 — Giao Diện 3D (`HeroSection`)
+
+### 3.1. Yêu cầu chức năng (FR-3D)
+| Mã | Nhóm | Mô tả yêu cầu | Mức ưu tiên |
+| :--- | :--- | :--- | :---: |
+| **FR-10** | Khung 3D Hero | Hiển thị 01 WebGL `<Canvas>` 3D trong `src/components/HeroSection.tsx`, nạp động qua `next/dynamic(..., { ssr: false })` để đảm bảo Static Export thành công. | Bắt buộc |
+| **FR-11** | Tương tác chuột | Khi người dùng di chuyển chuột trên vùng Hero (Desktop), đối tượng/cảnh 3D xoay hoặc nghiêng mượt theo vị trí con trỏ mà không chặn thao tác bấm nút CTA hay chọn văn bản (`pointer-events` hợp lý). | Bắt buộc |
+| **FR-12** | Trạng thái Loading & Fallback | Hiển thị nền/placeholder nhẹ trong lúc chunk 3D đang tải; tự động chuyển về giao diện nền tĩnh dự phòng (Static Fallback) nếu WebGL không khả dụng, xảy ra lỗi `webglcontextlost`, hoặc người dùng bật `prefers-reduced-motion`. | Bắt buộc |
+| **FR-13** | Tách module 3D | Tách logic kiểm tra WebGL, phát hiện cấu hình hiển thị và hàm nội suy chuyển động vào `src/extensions/three-scene/` theo chuẩn module mở rộng. | Bắt buộc |
+
+### 3.2. Yêu cầu phi chức năng (NFR-3D)
+| Mã | Hạng mục | Tiêu chí cụ thể |
+| :--- | :--- | :--- |
+| **NFR-07** | Hiệu năng & FPS | Giới hạn `dpr` tối đa `2`; giữ tốc độ khung hình ổn định (mục tiêu ≥ 50–60 FPS trên Desktop); tự động dừng hoặc giảm hoạt động khi tab trình duyệt ẩn (`document.visibilityState`). |
+| **NFR-08** | Ngân sách Bundle | Toàn bộ code Three.js/R3F chỉ được tải ở trang chủ (`/`) thông qua code-splitting (`next/dynamic`), **0 KB Three.js** tải thừa sang các trang `/dich-vu`, `/du-an`, `/lien-he`. |
+| **NFR-09** | Tương thích React 19 & Export | Cài đúng bộ phiên bản tương thích React 19 (`@react-three/fiber@^9`, `@react-three/drei@^10`) và `transpilePackages: ['three']` trong `next.config.ts`; `npm run typecheck` và `npm run build` đạt 0 lỗi. |
+| **NFR-10** | Khả năng đọc chữ & Tiếp cận | Hiệu ứng 3D không làm giảm độ tương phản chữ (WCAG AA ≥ 4.5:1) trên Hero; gắn `aria-hidden="true"` cho lớp trang trí WebGL để không gây nhiễu trình đọc màn hình. |

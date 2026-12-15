@@ -63,3 +63,29 @@ Nâng cấp hệ thống điều hướng và chia thành **5 trang chính** dù
 - Tích hợp Form nhận yêu cầu báo giá gửi trực tiếp về Telegram Bot / Email (Resend).
 - Tích hợp các mini-tool chạy trực tiếp phía client ngay trong `/cong-cu/[slug]`.
 - Bổ sung trang Blog chia sẻ kiến thức kỹ thuật (MDX) để tăng traffic SEO tự nhiên.
+
+
+---
+
+## 4. Bổ sung Phạm Vi Phiên bản v2.1 — Giao Diện 3D Tương Tác (Strict Scope)
+
+### 4.1. Hạng mục CÓ LÀM (In-Scope — v2.1)
+1. **Tích hợp 01 WebGL `<Canvas>` 3D duy nhất trong `src/components/HeroSection.tsx`:**
+   - Tách riêng Client Component có `'use client'` và nạp động qua `next/dynamic` với `{ ssr: false, loading: ... }` để không ảnh hưởng SSR/Static Export.
+   - Hỗ trợ tương tác mượt theo con trỏ chuột (xoay/nghiêng nội suy êm — damped interpolation).
+   - Phong cách 3D chính thức sẽ chốt theo lựa chọn của người dùng tại **CHECKPOINT 1** (khối hình học công nghệ phát sáng / nền hạt 3D / model `.glb` nhẹ).
+2. **Tối ưu hiệu năng & Cơ chế Fallback an toàn:**
+   - Giới hạn mật độ điểm ảnh `dpr={[1, 2]}` (hoặc `[1, 1.5]` trên thiết bị cấu hình trung bình).
+   - Có trạng thái `loading` mượt (không gây nhảy bố cục — CLS = 0).
+   - Có cơ chế fallback / giảm hiệu ứng trên thiết bị di động, trình duyệt không hỗ trợ WebGL hoặc người dùng bật `prefers-reduced-motion: reduce`.
+3. **Tách module mở rộng 3D dùng chung (`src/extensions/three-scene/`):**
+   - Tách các hàm kiểm tra hỗ trợ WebGL, phát hiện thiết bị di động / `prefers-reduced-motion`, nội suy chuyển động chuột (`lerp/damp`) và cấu hình cảnh 3D.
+   - Ghi chú rõ phạm vi hiện chỉ áp dụng cho dự án này và liệt kê các phần cần bổ sung nếu mở rộng đa dự án.
+4. **Cấu hình tương thích Build & CI/CD:**
+   - Bổ sung `transpilePackages: ['three']` trong `next.config.ts` và cài phiên bản tương thích React 19 (`@react-three/fiber` v9, `@react-three/drei` v10, `three`, `@types/three`).
+   - Đảm bảo `npm run typecheck`, `npm run build` (`output: 'export'`) và workflow `.github/workflows/deploy-vps.yml` chạy thông suốt không lỗi.
+
+### 4.2. Hạng mục KHÔNG LÀM (Out-of-Scope — v2.1)
+- ❌ Không chỉnh sửa logic nghiệp vụ, dữ liệu `src/data/*`, bộ lọc `TagFilterBar`, hộp thoại báo giá `QuoteContactModal` hay refactor các component không liên quan.
+- ❌ Không nhúng WebGL `<Canvas>` vào từng thẻ `ProjectCard` hay các trang `/dich-vu`, `/du-an`, `/lien-he`.
+- ❌ Không dùng physics engine nặng, post-processing bloom đa tầng gây tụt FPS hoặc tải model 3D dung lượng lớn (> 500KB).

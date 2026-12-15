@@ -147,3 +147,45 @@ Giữ nguyên schema chuẩn của v1.0, đảm bảo tương thích ngược 10
 - **Nút Liên hệ báo giá:** Nổi bật bằng màu nhấn `bg-sky-500 hover:bg-sky-400 text-slate-950`, bấm vào mở ngay Modal chọn 4 kênh không phải rời trang.
 - **Nút Sao chép (SĐT / Email):** Chuyển sang biểu tượng dấu tích xanh (`Check`) + nhãn *"Đã sao chép!"* trong 2 giây.
 - **Responsive:** Container `max-w-6xl mx-auto px-4 sm:px-6 lg:px-8`; các lưới 3 cột trên Desktop tự động xuống 2 cột trên Tablet và 1 cột trên Mobile.
+
+
+---
+
+## PHẦN C: ĐẶC TẢ BỔ SUNG PHIÊN BẢN v2.1 — GIAO DIỆN 3D TƯƠNG TÁC (`HeroSection`)
+
+### 1. Đặc tả Thành phần Chức năng 3D
+
+#### 1.1. Module Mở Rộng `src/extensions/three-scene/index.ts`
+- **Input / API dự kiến:**
+  - `detectWebGLSupport(): boolean` — Tạo `<canvas>` ảo trong bộ nhớ, thử `getContext('webgl2') || getContext('webgl')`, giải phóng sạch sau kiểm tra.
+  - `resolveSceneQuality(options?: { isMobileWidth: boolean; prefersReducedMotion: boolean; hasWebGL: boolean }): SceneQualityMode` — Trả về `'high' | 'low' | 'fallback'` kèm cấu hình số lượng hạt/chi tiết và `maxDpr`.
+  - `dampValue(current: number, target: number, lambda: number, delta: number): number` — Nội suy mượt độc lập với tần số quét màn hình (`60Hz / 120Hz / 144Hz`).
+- **Điều kiện biên & Xử lý lỗi:**
+  - Gọi trong môi trường SSR (`typeof window === 'undefined'`) → trả ngay `'fallback'`, không truy cập `window`/`document`.
+  - Trình duyệt tắt tăng tốc phần cứng / headless không có GPU → bắt ngoại lệ `try/catch`, trả `false` và hạ cấp sang nền tĩnh.
+  - Rò rỉ bộ nhớ GPU → đảm bảo `dispose()` geometry/material khi unmount và chỉ giữ duy nhất 1 WebGL context trên toàn trang.
+
+#### 1.2. Kiến trúc Component 3D (`src/components/three/`)
+- `Hero3DWrapper.tsx` (`'use client'`): Dùng `next/dynamic(() => import('./Hero3DCanvas'), { ssr: false, loading: () => <Hero3DFallback /> })` + React `ErrorBoundary` cục bộ bảo vệ Hero.
+- `Hero3DCanvas.tsx` (`'use client'`): Chứa `<Canvas dpr={quality.dpr} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}>`, ánh sáng (`ambientLight`, `pointLight`), và cảnh 3D chính (`HeroSceneContent.tsx`).
+- `Hero3DFallback.tsx`: Lớp nền tĩnh Dark Tech tinh tế khi đang tải chunk hoặc khi thiết bị không hỗ trợ WebGL.
+
+### 2. Đặc tả Khung Giao Diện 3D (UI 3D Layout)
+
+Hai phương án bố cục sẽ trình người dùng chốt tại **CHECKPOINT 1**:
+- **Bố cục 1 (Nền 3D toàn khu vực Hero — Ambient Interactive Background):** `<Canvas>` đặt ở lớp nền tuyệt đối (`absolute inset-0 pointer-events-none z-0`) phía sau chữ & Avatar (`relative z-10`), độ sáng dịu tông Sky `#38BDF8` / Indigo `#818CF8` hòa vào nền `#0B1120` để không ảnh hưởng độ đọc chữ.
+- **Bố cục 2 (Khung 3D tương tác độc lập cạnh/lồng khu vực phải Hero):** Đặt đối tượng 3D nổi bật (khối hình học công nghệ hoặc model `.glb`) ở khu vực cột phải Hero (kết hợp gọn với Avatar), cho phép xoay rõ nét khi di chuột.
+
+```text
++-----------------------------------------------------------------------+
+| HERO SECTION (relative overflow-hidden, nền #0B1120)                  |
+|  [Lớp z-0: Hero3DWrapper -> Dynamic <Canvas> (WebGL) / Static Fallback]|
+|  +-----------------------------------------------------------------+  |
+|  | (Lớp z-10: Nội dung chính luôn sắc nét, tương phản WCAG AA)     |  |
+|  |  [Badge Trạng thái]                              +-----------+  |  |
+|  |  Xin chào, tôi là Phan Thị Hồng Nhiên            | Avatar /  |  |  |
+|  |  Lập trình viên Phần mềm...                      | Khối 3D   |  |  |
+|  |  [Xem dịch vụ] [Xem dự án] [Liên hệ]             +-----------+  |  |
+|  +-----------------------------------------------------------------+  |
++-----------------------------------------------------------------------+
+```

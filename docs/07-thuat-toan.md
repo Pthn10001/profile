@@ -49,3 +49,28 @@ Giữ nguyên từ v1.0: **Multi-key Deterministic Sort** (`featured` trước �
 | **Static Site Generation (SSG)** | Toàn bộ 5 route (`/`, `/dich-vu`, `/cong-cu`, `/du-an`, `/lien-he`) là Server Component mặc định, chỉ tải JS cho các đảo tương tác (`Navbar`, `ProjectsSection`, `ToolsSection`, `QuoteContactModal`, nút copy). | First Load JS nhỏ, LCP < 2.0s trên mọi trang. |
 | **Prefetching với `next/link`** | Dùng `<Link>` cho toàn bộ liên kết nội bộ trên Navbar, Hero và thẻ tóm tắt. | Chuyển đổi giữa 5 trang gần như tức thì. |
 | **Shared Root Layout** | Đặt `Navbar` và `ContactFooter` trong `src/app/layout.tsx` để không mount lại khi chuyển trang. | Giảm re-render và giữ mượt giao diện. |
+
+
+---
+
+## 6. Bổ sung Thuật Toán & Kỹ Thuật Tối Ưu Render 3D (v2.1)
+
+### 6.1. Thuật toán Nội suy Giảm Chấn Độc Lập Khung Hình (Frame-rate Independent Damping)
+- **Bài toán:** Nếu dùng công thức `current += (target - current) * 0.1` trực tiếp trong `useFrame`, tốc độ xoay trên màn hình `144Hz` sẽ nhanh gấp 2.4 lần màn hình `60Hz`, gây cảm giác giật hoặc quá nhạy.
+- **Thuật toán đề xuất:** Hàm mũ suy giảm theo thời gian thực `delta` (Exponential Damping):
+  ```ts
+  export function dampValue(current: number, target: number, lambda: number, delta: number): number {
+    const safeDelta = Math.min(delta, 0.1); // Chống nhảy góc khi người dùng chuyển tab quay lại
+    return current + (target - current) * (1 - Math.exp(-lambda * safeDelta));
+  }
+  ```
+- **Độ phức tạp:** `O(1)` mỗi khung hình; đảm bảo chuyển động xoay/nghiêng đồng nhất trên mọi màn hình (`60Hz`, `120Hz`, `144Hz`) và không bị giật khi tab vừa wake-up.
+
+### 6.2. Chiến lược Tối ưu Hiệu năng WebGL & Ngân sách Bundle
+| Hạng mục | Kỹ thuật áp dụng | Hiệu quả kỳ vọng |
+| :--- | :--- | :--- |
+| **Giới hạn DPR** | Cấu hình `dpr={[1, 2]}` trên Desktop và `[1, 1.5]` (hoặc fallback) trên Mobile. | Giảm tải fill-rate GPU tới 50–75% trên màn hình Retina 3x/4x. |
+| **Code-splitting triệt để** | Nạp `Hero3DCanvas` qua `next/dynamic(..., { ssr: false })` chỉ trong `HeroSection`. | Các trang `/dich-vu`, `/du-an`, `/lien-he` không tải bất kỳ byte nào của Three.js; LCP trang chủ không bị chặn. |
+| **Zero React Re-render trong vòng lặp 60fps** | Lưu trạng thái chuột và góc xoay bằng `useRef` và cập nhật trực tiếp thuộc tính `meshRef.current.rotation` trong `useFrame`, tuyệt đối không gọi `useState` trong `useFrame`. | Tránh GC pause và đảm bảo CPU usage cực thấp. |
+| **Tối ưu Geometry / Instancing** | Nếu dùng hạt 3D, sử dụng duy nhất 1 `Points` + `BufferGeometry` (1 draw call); nếu dùng khối hình học công nghệ, giới hạn số đỉnh thấp (`low-poly / icosahedron / wireframe`). | Giữ tổng số draw calls `< 5`, duy trì 60 FPS ổn định. |
+| **An toàn Context & Bộ nhớ** | Lắng nghe `webglcontextlost`, giải phóng tài nguyên khi unmount, bọc `ErrorBoundary` cục bộ. | Không bao giờ gây màn hình trắng hoặc crash trang chủ. |

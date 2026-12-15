@@ -22,3 +22,17 @@ Mục tiêu cụ thể:
 2. **Nhanh, Nhẹ & Chuẩn SEO Đa trang:** Render tĩnh (SSG) trên từng route của Next.js App Router, mỗi trang có `metadata` (title, description, OpenGraph) riêng biệt.
 3. **Chuyển đổi đa kênh tức thì:** Khách hàng chọn ngay kênh quen thuộc nhất (Zalo / Facebook / SĐT / Email) trong 1–2 lần bấm mà không cần điền form rườm rà hay tốn chi phí vận hành Backend/Database.
 4. **Clean Code & Tái sử dụng cao:** Tái sử dụng toàn bộ module lõi từ v1.0 (`tag-filter`, `safe-link`, `ProjectCard`, `ProjectDetailModal`) và tách thêm các module dùng chung cho liên hệ báo giá (`ContactChannels`).
+
+
+---
+
+## 4. Bổ sung Phiên bản v2.1 — Nâng cấp Giao diện 3D Tương tác (HeroSection)
+
+### 4.1. Mục tiêu hạng mục 3D
+Nâng cấp chiều sâu thị giác và trải nghiệm tương tác ở khu vực đầu trang (`src/components/HeroSection.tsx`) bằng hệ sinh thái **Three.js + React Three Fiber (`three`, `@react-three/fiber`, `@react-three/drei`, `@types/three`)**, tạo ấn tượng công nghệ hiện đại ngay trong 3 giây đầu truy cập mà vẫn giữ tốc độ tải nhanh của kiến trúc Static Export (`output: 'export'`).
+
+### 4.2. Bài toán giải quyết
+| Hạn chế hiện tại (v2.0) | Giải pháp nâng cấp 3D (v2.1) |
+| :--- | :--- |
+| Khu vực Hero hiện chỉ sử dụng các khối phát sáng mờ tĩnh (`blur-3xl`), chưa tạo được điểm nhấn kỹ thuật nổi bật của một trang Profile & Dịch vụ lập trình. | Tích hợp **01 WebGL `<Canvas>` 3D tương tác mượt theo chuyển động chuột** (xoay/nghiêng parallax nhẹ), tải bất đồng bộ phía client (`next/dynamic`, `ssr: false`). |
+| Lo ngại thư viện 3D làm chậm tốc độ tải trang đầu (LCP) hoặc gây giật lag trên điện thoại cấu hình thấp. | Áp dụng giới hạn `dpr` tối đa `[1, 2]`, chế độ giảm tải / fallback an toàn trên thiết bị di động, tôn trọng `prefers-reduced-motion` và fallback tự động khi trình duyệt không hỗ trợ WebGL. |

@@ -4,6 +4,7 @@ import { ArrowRight, Briefcase, FolderGit2, MapPin, Phone } from 'lucide-react';
 import type { ProfileData } from '@/types/portfolio';
 import { sanitizeExternalUrl } from '@/extensions/safe-link';
 import { SocialIcon } from '@/components/SocialIcon';
+import { Hero3DWrapper } from '@/components/three/Hero3DWrapper';
 
 interface HeroSectionProps {
   profile: ProfileData;
@@ -15,16 +16,9 @@ export function HeroSection({ profile }: HeroSectionProps) {
       id="top"
       className="relative overflow-hidden border-b border-slate-800/70 py-16 sm:py-24"
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-sky-500/10 blur-3xl"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-24 left-0 h-80 w-80 rounded-full bg-indigo-500/10 blur-3xl"
-      />
+      <Hero3DWrapper />
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div className="relative z-10 mx-auto grid max-w-6xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
         <div className="space-y-6 lg:col-span-8">
           <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300">
             <span className="h-2 w-2 rounded-full bg-emerald-400" aria-hidden="true" />

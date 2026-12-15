@@ -45,3 +45,21 @@
 1. Người dùng truy cập `/lien-he` hoặc cuộn xuống Footer ở bất kỳ trang nào.
 2. Thực hiện thao tác nhanh trên 4 kênh: mở Zalo, mở Facebook, gọi điện / sao chép SĐT (`0783872425`), gửi email / sao chép Email (`Phanthnhien27@gmail.com`).
 3. Khi bấm nút sao chép (SĐT hoặc Email), hệ thống sao chép vào Clipboard và hiển thị trạng thái *"Đã sao chép!"* trong 2 giây (có fallback an toàn nếu trình duyệt chặn quyền Clipboard).
+
+
+---
+
+## 3. Bổ sung Luồng Nghiệp Vụ Phiên bản v2.1 — Khởi Tạo & Tương Tác Cảnh 3D
+
+### Căn cứ thực tế kỹ thuật
+- Các trang Portfolio công nghệ ứng dụng WebGL chỉ phát huy hiệu quả khi **nội dung chính (Họ tên, Vai trò, Nút CTA) hiển thị tức thì trước**, còn lớp 3D được nâng cấp tăng dần (Progressive Enhancement) ở phía client. Nếu WebGL lỗi hoặc máy yếu, người dùng vẫn xem trọn vẹn nội dung và bấm nút liên hệ/dịch vụ bình thường.
+
+### Luồng 5: Khởi tạo & Điều phối Cảnh 3D tại `HeroSection`
+1. Trình duyệt tải trang chủ `/` đã render tĩnh (HTML/CSS hiển thị ngay phần chữ, Avatar và các nút CTA).
+2. Component bao bọc `Hero3DWrapper` (`'use client'`) nạp bất đồng bộ `Hero3DCanvas` thông qua `next/dynamic({ ssr: false })`, hiển thị nền phát sáng nhẹ (loading fallback) trong lúc tải chunk.
+3. Trước khi mount `<Canvas>`, module `src/extensions/three-scene` kiểm tra 3 điều kiện môi trường:
+   - Trình duyệt có hỗ trợ ngữ cảnh WebGL (`webgl2` hoặc `webgl`) hay không?
+   - Người dùng có bật `prefers-reduced-motion: reduce` hay không?
+   - Thiết bị hiện tại là Desktop hay Mobile (áp dụng chế độ Mobile theo phương án người dùng chốt tại Checkpoint 1: tắt hẳn WebGL về nền tĩnh hoặc chạy bản nhẹ giảm mật độ).
+4. Nếu đạt điều kiện: mount `<Canvas dpr={[1, 2]}>`, lắng nghe tọa độ chuột (đã chuẩn hóa `[-1, 1]`) để xoay/nghiêng vật thể mượt bằng nội suy `damp` trong `useFrame`.
+5. Nếu mất ngữ cảnh WebGL (`webglcontextlost`) hoặc gặp lỗi runtime (Error Boundary): tự động hạ cấp an toàn về nền tĩnh mà không làm sập `HeroSection`.
