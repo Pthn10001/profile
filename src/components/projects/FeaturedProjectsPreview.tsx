@@ -21,27 +21,27 @@ export function FeaturedProjectsPreview({ projects }: FeaturedProjectsPreviewPro
   );
 
   return (
-    <section className="border-b border-slate-800/70 py-16 sm:py-24">
+    <section className="py-14 sm:py-20">
       <div className="mx-auto max-w-6xl space-y-10 px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-          <div className="max-w-2xl space-y-3">
-            <p className="font-mono text-xs font-semibold uppercase tracking-widest text-sky-400">
+          <div className="max-w-2xl space-y-2.5">
+            <p className="font-mono text-xs font-bold uppercase tracking-widest text-[#D67B9C]">
               Dự án tiêu biểu
             </p>
-            <h2 className="text-3xl font-bold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-extrabold tracking-tight text-[#5D2A42] sm:text-4xl">
               Sản phẩm thực tế đã triển khai
             </h2>
-            <p className="text-base text-slate-400">
+            <p className="text-base text-[#8C5A70]">
               Minh chứng năng lực kỹ thuật qua các hệ thống Web, Mobile, Microservices và AI/RAG.
             </p>
           </div>
 
           <Link
             href="/du-an"
-            className="inline-flex w-fit items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-semibold text-slate-100 transition-colors hover:border-sky-500/50 hover:text-sky-300"
+            className="inline-flex w-fit items-center gap-2 rounded-2xl border border-[#D67B9C]/40 bg-white px-4 py-2.5 text-sm font-bold text-[#5D2A42] shadow-sm transition-all hover:bg-[#FCE7F0]"
           >
             <span>Xem tất cả {projects.length} dự án</span>
-            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            <ArrowRight className="h-4 w-4 text-[#D67B9C]" aria-hidden="true" />
           </Link>
         </div>
 

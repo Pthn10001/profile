@@ -40,35 +40,35 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#5D2A42]/40 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="project-modal-title"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-700/80 bg-[#0F172A] shadow-2xl"
+        className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border border-[#D67B9C]/35 bg-white shadow-2xl"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-slate-800 bg-[#0F172A]/95 px-6 py-4 backdrop-blur-sm">
+        <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#FCE7F0] bg-white/95 px-6 py-4 backdrop-blur-sm">
           <div className="flex items-center gap-2">
-            <span className="rounded-md bg-sky-500/15 px-2.5 py-0.5 font-mono text-xs text-sky-300">
+            <span className="rounded-lg bg-[#FCE7F0] px-2.5 py-0.5 font-mono text-xs font-semibold text-[#5D2A42]">
               {project.year}
             </span>
-            <span className="text-xs text-slate-400">{project.role}</span>
+            <span className="text-xs font-medium text-[#8C5A70]">{project.role}</span>
           </div>
           <button
             type="button"
             onClick={onClose}
             aria-label="Đóng hộp thoại chi tiết dự án"
-            className="rounded-lg border border-slate-800 bg-slate-900 p-1.5 text-slate-400 transition-colors hover:border-slate-700 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            className="rounded-xl border border-[#D67B9C]/30 bg-[#FFF7FA] p-1.5 text-[#5D2A42] transition-colors hover:bg-[#FCE7F0]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         <div className="space-y-6 p-6">
-          <div className="relative aspect-video w-full overflow-hidden rounded-xl border border-slate-800 bg-slate-950">
+          <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-[#FCE7F0] bg-[#FFF3F8]">
             <Image
               src={project.thumbnailUrl}
               alt={`Ảnh minh họa chi tiết dự án ${project.title}`}
@@ -78,21 +78,21 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           </div>
 
           <div className="space-y-3">
-            <h3 id="project-modal-title" className="text-2xl font-bold text-white">
+            <h3 id="project-modal-title" className="font-display text-2xl font-extrabold text-[#5D2A42]">
               {project.title}
             </h3>
-            <p className="text-sm leading-relaxed text-slate-300">{project.description}</p>
+            <p className="text-sm leading-relaxed text-[#7C4860]">{project.description}</p>
           </div>
 
           <div className="space-y-2.5">
-            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
-              Điểm nổi bật & Kết quả
+            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#D67B9C]">
+              Điểm nổi bật &amp; Kết quả
             </h4>
             <ul className="space-y-2">
               {project.highlights.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2.5 text-sm text-slate-300">
+                <li key={idx} className="flex items-start gap-2.5 text-sm text-[#5D2A42]">
                   <CheckCircle2
-                    className="mt-0.5 h-4 w-4 shrink-0 text-emerald-400"
+                    className="mt-0.5 h-4 w-4 shrink-0 text-[#4CAF50]"
                     aria-hidden="true"
                   />
                   <span>{item}</span>
@@ -102,14 +102,14 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
           </div>
 
           <div className="space-y-2.5">
-            <h4 className="font-mono text-xs font-semibold uppercase tracking-wider text-sky-400">
+            <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#D67B9C]">
               Công nghệ áp dụng
             </h4>
             <ul className="flex flex-wrap gap-2">
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-1 font-mono text-xs text-sky-300"
+                  className="rounded-xl bg-[#FFF3F8] px-3 py-1 font-mono text-xs font-semibold text-[#5D2A42]"
                 >
                   {tag}
                 </li>
@@ -117,13 +117,13 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
             </ul>
           </div>
 
-          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-slate-800 pt-5">
+          <div className="flex flex-wrap items-center justify-end gap-3 border-t border-[#FCE7F0] pt-5">
             {safeRepoUrl && (
               <a
                 href={safeRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-sm font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-sky-300"
+                className="inline-flex items-center gap-2 rounded-2xl border border-[#D67B9C]/40 bg-[#FFF7FA] px-4 py-2.5 text-sm font-bold text-[#5D2A42] transition-colors hover:bg-[#FCE7F0]"
               >
                 <Github className="h-4 w-4" aria-hidden="true" />
                 <span>Xem mã nguồn</span>
@@ -134,7 +134,7 @@ export function ProjectDetailModal({ project, onClose }: ProjectDetailModalProps
                 href={safeDemoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-xl bg-sky-500 px-4 py-2.5 text-sm font-semibold text-slate-950 transition-colors hover:bg-sky-400"
+                className="inline-flex items-center gap-2 rounded-2xl bg-[#D67B9C] px-4 py-2.5 text-sm font-bold text-white transition-colors hover:bg-[#C46689]"
               >
                 <ExternalLink className="h-4 w-4" aria-hidden="true" />
                 <span>Mở bản Demo</span>

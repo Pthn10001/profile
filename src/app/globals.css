@@ -1,15 +1,37 @@
 @import "tailwindcss";
 
+:root {
+  --bg-canvas: #fff8fb;
+  --bg-surface: #ffffff;
+  --ink-primary: #58364a;
+  --ink-heading: #6b3e54;
+  --ink-secondary: #8e6d7f;
+  --accent-rose: #cf7ca4;
+  --accent-rose-hover: #be6993;
+  --accent-blush: #fce7ef;
+  --border-line: #f0d7e2;
+  --sage-dot: #9ec18c;
+}
+
 @theme inline {
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-nunito), var(--font-quicksand), ui-sans-serif, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
 }
 
 body {
-  background-color: #0b1120;
-  color: #f8fafc;
+  background-color: var(--bg-canvas);
+  background-image: radial-gradient(ellipse 60% 42% at 88% 16%, #fce7ef 0%, transparent 62%);
+  background-attachment: fixed;
+  color: var(--ink-primary);
+  overflow-x: hidden;
+}
+
+.font-display {
+  font-family: var(--font-display);
 }

@@ -3,16 +3,16 @@ import type { ProfileData } from '@/types/portfolio';
 export const profileData: ProfileData = {
   fullName: 'Phan Thị Hồng Nhiên',
   brandLabel: 'Pthn10001',
-  role: 'Lập trình viên Phần mềm — Phát triển Web, Tool Hỗ trợ & Dịch vụ Code thuê',
+  role: 'Software Developer',
   tagline:
-    'Xây dựng website cá nhân/doanh nghiệp, phát triển tool hỗ trợ tự động hóa và nhận lập trình theo yêu cầu (Spring Boot, Next.js, React, Flutter, AI/RAG).',
+    'Mình xây dựng website, ứng dụng Web/Mobile và giải pháp AI/RAG trên Cloud. Ghé thăm căn phòng nhỏ của mình và cùng khám phá các dự án công nghệ nhé!',
   about: [
-    'Sinh viên ngành Công nghệ thông tin (Chương trình Chất lượng cao — Trường Đại học Sài Gòn) với thế mạnh phát triển phần mềm ứng dụng, hệ thống Web/Mobile và tích hợp AI.',
-    'Bên cạnh định hướng phát triển chuyên sâu trong môi trường doanh nghiệp, tôi nhận thiết kế web cá nhân/Landing Page, phát triển tool hỗ trợ theo yêu cầu và dịch vụ code thuê với quy trình rõ ràng, mã nguồn sạch và hỗ trợ tận tâm sau bàn giao.',
+    'Sinh viên ngành Công nghệ thông tin (Chương trình Chất lượng cao — Trường Đại học Sài Gòn) với định hướng phát triển phần mềm ứng dụng và hệ thống Web/Mobile hiện đại.',
+    'Mình tập trung xây dựng mã nguồn sạch, trải nghiệm người dùng mượt mà và kiến trúc dễ mở rộng với Spring Boot, Next.js, React, Flutter và tích hợp AI/RAG triển khai trên Cloud.',
   ],
   avatarUrl: 'https://avatars.githubusercontent.com/u/150315057?v=4',
   location: 'Phường Tân Hưng, TP. Hồ Chí Minh',
-  availability: 'Nhận dự án Web / Tool / Code thuê & Sẵn sàng cơ hội nghề nghiệp',
+  availability: 'Sẵn sàng cho cơ hội mới',
   email: 'Phanthnhien27@gmail.com',
   phone: '0783872425',
   phoneDisplay: '0783 872 425',

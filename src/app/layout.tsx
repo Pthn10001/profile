@@ -1,13 +1,19 @@
 import type { Metadata } from 'next';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import { JetBrains_Mono, Nunito, Quicksand } from 'next/font/google';
 import { profileData } from '@/data/profile';
 import { Navbar } from '@/components/Navbar';
 import { ContactFooter } from '@/components/ContactFooter';
 import './globals.css';
 
-const inter = Inter({
+const nunito = Nunito({
   subsets: ['latin', 'vietnamese'],
-  variable: '--font-inter',
+  variable: '--font-nunito',
+  display: 'swap',
+});
+
+const quicksand = Quicksand({
+  subsets: ['latin', 'vietnamese'],
+  variable: '--font-quicksand',
   display: 'swap',
 });
 
@@ -37,8 +43,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="vi" className={`${inter.variable} ${jetbrainsMono.variable}`}>
-      <body className="min-h-screen bg-[#0B1120] font-sans text-slate-100 antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <html
+      lang="vi"
+      className={`${nunito.variable} ${quicksand.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="min-h-screen bg-[#FFF7FA] font-sans text-[#5D2A42] antialiased selection:bg-[#F8C8DC]/60 selection:text-[#5D2A42]">
         <div className="flex min-h-screen flex-col">
           <Navbar brandLabel={profileData.brandLabel} />
           <main className="flex-1">{children}</main>

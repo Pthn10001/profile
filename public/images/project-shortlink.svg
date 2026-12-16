@@ -1,13 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
-  <rect width="640" height="360" fill="#0F172A"/>
-  <circle cx="320" cy="180" r="150" fill="#38BDF8" fill-opacity="0.1"/>
-  <rect x="36" y="32" width="568" height="296" rx="16" fill="#111827" stroke="#1E293B" stroke-width="2"/>
-  <rect x="84" y="102" width="472" height="58" rx="12" fill="#0B1120" stroke="#38BDF8" stroke-opacity="0.5"/>
-  <text x="110" y="138" fill="#E2E8F0" font-family="monospace" font-size="20">BLIP · Vision-Language (PyTorch)</text>
-  <rect x="84" y="192" width="144" height="72" rx="10" fill="#0B1120" stroke="#1E293B"/>
-  <rect x="248" y="192" width="144" height="72" rx="10" fill="#0B1120" stroke="#1E293B"/>
-  <rect x="412" y="192" width="144" height="72" rx="10" fill="#0B1120" stroke="#1E293B"/>
-  <rect x="108" y="218" width="96" height="16" rx="6" fill="#38BDF8"/>
-  <rect x="272" y="218" width="96" height="16" rx="6" fill="#818CF8"/>
-  <rect x="436" y="218" width="96" height="16" rx="6" fill="#34D399"/>
+  <defs>
+    <linearGradient id="bg-groc" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EAF7EC"/>
+      <stop offset="100%" stop-color="#FCE7F0"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#bg-groc)"/>
+  <circle cx="150" cy="180" r="110" fill="#FFFFFF" fill-opacity="0.45"/>
+  <rect x="218" y="26" width="204" height="308" rx="30" fill="#FFFFFF" stroke="#EED0DF" stroke-width="3"/>
+  <rect x="288" y="40" width="64" height="8" rx="4" fill="#F0D7E2"/>
+  <text x="242" y="76" fill="#58364A" font-family="sans-serif" font-size="14" font-weight="700">Grocery App</text>
+  <rect x="352" y="60" width="48" height="22" rx="8" fill="#E8F5E9"/>
+  <text x="360" y="75" fill="#2E6B3E" font-family="monospace" font-size="10" font-weight="700">Flutter</text>
+  <rect x="238" y="96" width="164" height="62" rx="14" fill="#FFF7FA" stroke="#F0D7E2"/>
+  <circle cx="264" cy="127" r="16" fill="#C8E6C9"/>
+  <rect x="292" y="114" width="88" height="10" rx="5" fill="#D6A4BC"/>
+  <rect x="292" y="132" width="58" height="8" rx="4" fill="#EED0DF"/>
+  <rect x="238" y="170" width="164" height="62" rx="14" fill="#FFF7FA" stroke="#F0D7E2"/>
+  <circle cx="264" cy="201" r="16" fill="#FCE7F0"/>
+  <rect x="292" y="188" width="88" height="10" rx="5" fill="#D6A4BC"/>
+  <rect x="292" y="206" width="64" height="8" rx="4" fill="#EED0DF"/>
+  <rect x="238" y="248" width="164" height="44" rx="14" fill="#CF7CA4"/>
+  <text x="268" y="275" fill="#FFFFFF" font-family="sans-serif" font-size="12" font-weight="700">Quản lý đơn &amp; kho</text>
+  <rect x="64" y="114" width="132" height="54" rx="16" fill="#FFFFFF" stroke="#EED0DF"/>
+  <text x="82" y="138" fill="#6B3E54" font-family="monospace" font-size="11" font-weight="700">Flutter · Dart</text>
+  <text x="82" y="156" fill="#8E6D7F" font-family="sans-serif" font-size="11">Mobile Admin</text>
+  <rect x="444" y="190" width="132" height="54" rx="16" fill="#FFFFFF" stroke="#EED0DF"/>
+  <text x="462" y="214" fill="#2E6B3E" font-family="monospace" font-size="11" font-weight="700">Java Backend</text>
+  <text x="462" y="232" fill="#8E6D7F" font-family="sans-serif" font-size="11">RESTful API</text>
 </svg>

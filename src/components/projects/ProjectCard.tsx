@@ -15,11 +15,11 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
   const safeRepoUrl = sanitizeExternalUrl(project.repoUrl);
 
   return (
-    <article className="group flex flex-col overflow-hidden rounded-2xl border border-slate-800 bg-[#111827]/90 transition-all duration-300 hover:-translate-y-1 hover:border-sky-500/50 hover:shadow-xl hover:shadow-sky-950/30">
+    <article className="group flex flex-col overflow-hidden rounded-3xl border border-[#D67B9C]/25 bg-white shadow-[0_8px_28px_rgba(214,123,156,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-[#D67B9C]/55 hover:shadow-[0_14px_34px_rgba(214,123,156,0.16)]">
       <button
         type="button"
         onClick={() => onSelect(project)}
-        className="relative aspect-video w-full overflow-hidden border-b border-slate-800 bg-slate-950 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-sky-400"
+        className="relative aspect-video w-full overflow-hidden border-b border-[#FCE7F0] bg-[#FFF3F8] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#D67B9C]"
         aria-label={`Xem chi tiết dự án ${project.title}`}
       >
         <Image
@@ -29,12 +29,12 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
           className="object-cover transition-transform duration-300 group-hover:scale-105"
         />
         <div className="absolute left-3 top-3 flex items-center gap-2">
-          <span className="rounded-md border border-slate-700/80 bg-slate-950/85 px-2 py-0.5 font-mono text-[11px] text-slate-300 backdrop-blur-sm">
+          <span className="rounded-lg bg-white/90 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#5D2A42] shadow-sm backdrop-blur-sm">
             {project.year}
           </span>
           {project.featured && (
-            <span className="inline-flex items-center gap-1 rounded-md border border-sky-400/40 bg-sky-500/20 px-2 py-0.5 text-[11px] font-medium text-sky-200 backdrop-blur-sm">
-              <Star className="h-3 w-3 fill-sky-300 text-sky-300" aria-hidden="true" />
+            <span className="inline-flex items-center gap-1 rounded-lg bg-[#FCE7F0]/95 px-2.5 py-0.5 text-[11px] font-bold text-[#5D2A42] shadow-sm backdrop-blur-sm">
+              <Star className="h-3 w-3 fill-[#D67B9C] text-[#D67B9C]" aria-hidden="true" />
               Nổi bật
             </span>
           )}
@@ -42,8 +42,8 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
       </button>
 
       <div className="flex flex-1 flex-col justify-between p-5">
-        <div className="space-y-3">
-          <h3 className="text-lg font-semibold leading-snug text-white transition-colors group-hover:text-sky-300">
+        <div className="space-y-2.5">
+          <h3 className="font-display text-lg font-bold leading-snug text-[#5D2A42] transition-colors group-hover:text-[#D67B9C]">
             <button
               type="button"
               onClick={() => onSelect(project)}
@@ -52,7 +52,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
               {project.title}
             </button>
           </h3>
-          <p className="line-clamp-3 text-sm leading-relaxed text-slate-400">{project.summary}</p>
+          <p className="line-clamp-3 text-sm leading-relaxed text-[#7C4860]">{project.summary}</p>
         </div>
 
         <div className="mt-5 space-y-4">
@@ -60,18 +60,18 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-md border border-slate-800 bg-slate-900 px-2.5 py-1 font-mono text-[11px] text-sky-300/90"
+                className="rounded-lg bg-[#FFF3F8] px-2.5 py-1 font-mono text-[11px] font-medium text-[#8C5A70]"
               >
                 {tag}
               </li>
             ))}
           </ul>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-800/80 pt-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#FCE7F0] pt-4">
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="inline-flex items-center gap-1 text-xs font-semibold text-sky-400 transition-colors hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+              className="inline-flex items-center gap-1 text-xs font-bold text-[#D67B9C] transition-colors hover:text-[#B45379] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#D67B9C]"
             >
               <span>Xem chi tiết</span>
               <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -83,7 +83,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
                   href={safeDemoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#D67B9C]/35 bg-[#FFF7FA] px-2.5 py-1.5 text-xs font-semibold text-[#5D2A42] transition-colors hover:bg-[#FCE7F0]"
                 >
                   <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Demo</span>
@@ -94,7 +94,7 @@ export function ProjectCard({ project, onSelect }: ProjectCardProps) {
                   href={safeRepoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-slate-200 transition-colors hover:border-sky-500/50 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+                  className="inline-flex items-center gap-1 rounded-xl border border-[#D67B9C]/35 bg-[#FFF7FA] px-2.5 py-1.5 text-xs font-semibold text-[#5D2A42] transition-colors hover:bg-[#FCE7F0]"
                 >
                   <Github className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Mã nguồn</span>
